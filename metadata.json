@@ -1,0 +1,6 @@
+{
+  "name": "Entre Linhas",
+  "description": "Visual novel de romance escolar no Colégio Mirante com 13 personagens ilustrados, escolhas impactantes, trilha sonora procedural e 15 finais distintos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

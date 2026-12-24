@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #0d0f18;
+    color: #f5efe6;
+    overflow: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(245, 239, 230, 0.045) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Custom slim scrollbar for dialogue backlog & dossier */
+.vn-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.vn-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.vn-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 239, 230, 0.2);
+  border-radius: 999px;
+}
+.vn-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 89, 0.45);
+}
+
+/* Compositor-only Living 2D Sprite Animations */
+@keyframes spriteBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) scale(1.012);
+  }
+}
+
+@keyframes spriteEnterLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 16px, 0) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes spriteEnterRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(44px, 16px, 0) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes spriteEnterCenter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.95);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes emoHappy {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(0, -14px, 0) rotate(-1deg); }
+  55% { transform: translate3d(0, -4px, 0) rotate(1deg); }
+  75% { transform: translate3d(0, -8px, 0) rotate(-0.5deg); }
+}
+
+@keyframes emoSurprised {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  22% { transform: translate3d(0, -18px, 0) scale(1.045); }
+  45% { transform: translate3d(0, 2px, 0) scale(0.985); }
+  70% { transform: translate3d(0, -4px, 0) scale(1.01); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes emoSad {
+  0% { transform: translate3d(0, 0, 0); }
+  40% { transform: translate3d(0, 12px, 0) scale(0.985); }
+  100% { transform: translate3d(0, 8px, 0) scale(0.99); }
+}
+
+@keyframes emoTease {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  30% { transform: translate3d(6px, -4px, 0) rotate(1.6deg); }
+  70% { transform: translate3d(-4px, -2px, 0) rotate(-1.2deg); }
+}
+
+@keyframes emoBlush {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -4px, 0) scale(1.018); }
+}
+
+@keyframes titleSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes toastPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.95);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.96);
+  }
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+
+@keyframes drawLine {
+  0% { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes sceneFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes showcaseReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, 8px, 0) scale(0.96) rotate(1deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.anim-breathe {
+  animation: spriteBreathe 5.2s ease-in-out infinite;
+}
+.anim-enter-left {
+  animation: spriteEnterLeft 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-enter-right {
+  animation: spriteEnterRight 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-enter-center {
+  animation: spriteEnterCenter 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-emo-happy {
+  animation: emoHappy 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-emo-surprised {
+  animation: emoSurprised 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-emo-sad {
+  animation: emoSad 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-emo-tease {
+  animation: emoTease 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-emo-blush {
+  animation: emoBlush 1.4s ease-in-out infinite;
+}
+.anim-title-up {
+  animation: titleSlideUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+.anim-toast {
+  animation: toastPop 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-caret {
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+.anim-draw-line {
+  transform-origin: left center;
+  animation: drawLine 900ms cubic-bezier(0.16, 1, 0.3, 1) 250ms both;
+}
+.anim-scene-fade {
+  animation: sceneFadeIn 420ms ease-out both;
+}
+.anim-showcase {
+  animation: showcaseReveal 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-breathe,
+  .anim-float,
+  .anim-emo-blush,
+  .anim-caret,
+  .anim-enter-left,
+  .anim-enter-right,
+  .anim-enter-center,
+  .anim-emo-happy,
+  .anim-emo-surprised,
+  .anim-emo-sad,
+  .anim-emo-tease,
+  .anim-title-up,
+  .anim-draw-line,
+  .anim-scene-fade,
+  .anim-showcase {
+    animation: none !important;
+  }
+}
